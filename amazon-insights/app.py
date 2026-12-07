@@ -1,15 +1,18 @@
 import joblib, numpy as np, pandas as pd, plotly.express as px, streamlit as st
 from sklearn.metrics.pairwise import linear_kernel
+from pathlib import Path
+
+BASE = Path(__file__).parent
 
 st.set_page_config(page_title="Amazon India Product Insights", layout="wide")
 
 @st.cache_data
 def load():
-    return pd.read_pickle("data/clean.pkl"), pd.read_csv("data/model_results.csv")
+     return pd.read_pickle(BASE / "data/clean.pkl"), pd.read_csv(BASE / "data/model_results.csv")
 
 @st.cache_resource
 def models():
-    return joblib.load("rating_model.pkl"), joblib.load("recommender.pkl")
+     return joblib.load(BASE / "rating_model.pkl"), joblib.load(BASE / "recommender.pkl")
 
 df, results = load()
 rating_model, (tfidf, mat) = models()
