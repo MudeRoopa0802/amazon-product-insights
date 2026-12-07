@@ -1,3 +1,5 @@
+**Live app:** https://amazon-insights-roopa.streamlit.app
+
 # Amazon India Product Insights
 
 Streamlit app on ~1,350 Amazon India product listings: pricing/discount analytics, a rating predictor, and a similar-product recommender.
